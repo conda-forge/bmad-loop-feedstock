@@ -14,7 +14,7 @@ source:
 
 build:
   noarch: python
-  number: 0
+  number: 1
   script: python -m pip install . -vv --no-deps --no-build-isolation
   python:
     entry_points:
@@ -37,6 +37,11 @@ requirements:
     - pyyaml >=6.0
     - regex >=2024.11.6
     - psutil >=7.2.2
+    - textual >=8.0,<9  # tui
+    - tomlkit >=0.13  # tui
+    - pyte >=0.8.2  # tui
+    - rich >=14.2  # tui
+    - httpx >=0.28  # opencode
   run_constraints:
     - herdr
 
@@ -44,6 +49,8 @@ tests:
   - python:
       imports:
         - bmad_loop
+        - bmad_loop.tui.app
+        - httpx
       pip_check: true
       python_version:
         - ${{ python_min }}.*
