@@ -20,6 +20,13 @@ fresh agent sessions (tmux-multiplexed), gating progression on
 configurable policy (.bmad-loop/policy.toml). Includes a Textual
 TUI dashboard (`bmad-loop tui`) for live run monitoring.
 
+`bmad-loop` runs the release this package holds. `bmad-loop-install` fetches
+the newest code of the default branch into this environment, and `bmad-loop`
+then runs that. `bmad-loop-install --pinned` goes back to the release, and
+`--status` says which one runs. A BMad v7 project needs the default branch:
+release 0.13.2 runs the plans of BMad v6 and not the ticket tree of BMad v7.
+`bmad-install-all`, in the `bmad-method` package, does this step for you.
+
 Current build status
 ====================
 
